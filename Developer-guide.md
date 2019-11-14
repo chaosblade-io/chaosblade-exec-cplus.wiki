@@ -65,7 +65,11 @@ Returning the following results, indicating that the experiment is ready:
 
 Let us start the chaos experiment and call the socket server interface for a delay of 3 seconds. We execute the following command:
 
-    ./blade c cplus delay --delayDuration 3 --breakLine tcp_server.cpp:33 --fileLocateAndName /home/admin/socketServer/server --forkMode child --processName server --initParams 9527 --libLoad /home/lib
+    ./blade c cplus delay --delayDuration 3 --breakLine tcp_server.cpp:33 --fileLocateAndName /home/admin/socketServer/server --forkMode parent --processName /home/admin/socketServer/server --initParams 9527 --libLoad ""
+
+or:
+
+    ./blade c cplus delay --delayDuration 3 --breakLine tcp_server.cpp:33 --fileLocateAndName /home/admin/socketServer/server --forkMode parent --processName /home/admin/socketServer/server --initParams 9527
 
 Return the following results, indicating successful execution:
 
@@ -80,13 +84,13 @@ An experiment of command parsing:
 * --delayDuration: 3，represents a delay 3 seconds; unit is second
 * --breakLine: tcp_server.cpp:33， the position of the breakpoint, which can be a certain line, or a method name 
 * --fileLocateAndName:  /home/admin/socketServer/server，the location and name of the C++ application executable file
-* --forkMode: child，indicates whether we injected the fault into the child process or the parent process 
-* --processName: server，can uniquely identify the identity of the C++ application process, such as the process name 
+* --forkMode: child(or: parent)，indicates whether we injected the fault into the child process or the parent process 
+* --processName: server(or: /home/admin/socketServer/server)，can uniquely identify the identity of the C++ application process, such as the process name 
 * --initParams: 9527，when the C++ process starts normally, the parameters following the execution file in the startup command 
-* --libLoad: /home/lib，if you need to set the class library folder address when starting the C++ process, you can set it here (such as /home/lib). If you do not need to load the custom class library when starting, you can fill in the space.
+* --libLoad: /home/lib(or: "")，if you need to set the class library folder address when starting the C++ process, you can set it here (such as /home/lib). If you do not need to load the custom class library when starting, you can fill in the space, or neglect this parameter.
 
 
-**Another way to call is by sending a url request：** `chaosblade/create?suid=e669d57f079a00cc&target=cplus&action=delay&breakLine=tcp_server.cpp:33&fileLocateAndName=/home/admin/socketServer/server&forkMode=child&processName=server&delayDuration=3&initParams=9527&libLoad=`
+**Another way to call is by sending a url request：** `chaosblade/create?suid=e669d57f079a00cc&target=cplus&action=delay&breakLine=tcp_server.cpp:33&fileLocateAndName=/home/admin/socketServer/server&forkMode=parent&processName=/home/admin/socketServer/server&delayDuration=3&initParams=9527&libLoad=`
 
 Request parameter is
 
@@ -96,8 +100,8 @@ Request parameter is
     	"action": "delay",
     	"breakLine": "tcp_server.cpp:33",
     	"fileLocateAndName": "/home/admin/socketServer/server",
-    	"forkMode": "child",
-    	"processName": "server",
+    	"forkMode": "parent",
+    	"processName": "/home/admin/socketServer/server",
     	"delayDuration": “3”,
     	"initParams": "9527",
     	"libLoad": ""
@@ -133,7 +137,11 @@ If you are not happy, we will implement the modification of the internal variabl
 
 It is similar to the delay command parameter, because the same parameters are needed for the walkthrough C++ application, except that there is no `--delayDuration`, and there are more `--varaibleName` and `--varaibleValue` parameters. We simulated the call to the newly opened listening port 9527 and changed it to 9529:
 
-    ./blade c cplus modify --varaibleName listen_port --varaibleValue 9529 --breakLine tcp_server.cpp:11 --fileLocateAndName /home/admin/socketServer/server --forkMode child --processName server --initParams 9527 --libLoad /home/lib
+    ./blade c cplus modify --varaibleName listen_port --varaibleValue 9529 --breakLine tcp_server.cpp:11 --fileLocateAndName /home/admin/socketServer/server --forkMode child --processName /home/admin/socketServer/server  --initParams 9527 --libLoad /home/lib
+
+or:
+
+    ./blade c cplus modify --varaibleName listen_port --varaibleValue 9529 --breakLine tcp_server.cpp:11 --fileLocateAndName /home/admin/socketServer/server --forkMode child --processName /home/admin/socketServer/server  --initParams 9527
 
 Return the following results and verify that the port has been modified in `socket client`.
 
